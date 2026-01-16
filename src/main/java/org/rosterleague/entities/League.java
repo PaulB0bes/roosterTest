@@ -26,10 +26,9 @@ import jakarta.persistence.Table;
 @Table(name = "PERSISTENCE_ROSTER_LEAGUE")
 public abstract class League implements Serializable {
     @Serial
-    private static final long serialVersionUID = 5060910864394673463L;
-    protected String id;
+    public static String sport;
+    public static String id;
     protected String name;
-    protected String sport;
     protected Collection<Team> teams;
         
     @Id

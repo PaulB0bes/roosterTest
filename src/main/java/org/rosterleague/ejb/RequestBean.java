@@ -56,7 +56,7 @@ public class RequestBean implements Request, Serializable {
     public void createPlayer(String id, String name, String position, double salary) {
         logger.info("createPlayer");
         try {
-            Player player = new Player(id, name, position, salary);
+            Player player = new Player(id, String name, String position, salary);
             em.persist(player);
         } catch (Exception ex) {
             throw new EJBException(ex);
@@ -164,7 +164,7 @@ public class RequestBean implements Request, Serializable {
                 Root<Player> player = cq.from(Player.class);
 
                 // set the where clause
-                cq.where(cb.equal(player.get(Player_.position), position));
+                cq.where(cb.equal(player.get(Player.position), position));
                 cq.select(player);
                 TypedQuery<Player> q = em.createQuery(cq);
                 players = q.getResultList();
@@ -188,10 +188,10 @@ public class RequestBean implements Request, Serializable {
 
                 // create a Predicate object that finds players with a salary
                 // greater than player1
-                Predicate gtPredicate = cb.greaterThan(player1.get(Player_.salary), player2.get(Player_.salary));
+                Predicate gtPredicate = cb.greaterThan(player1.get(Player.salary), player2.get(Player.salary));
                 // create a Predicate object that finds the player based on
                 // the name parameter
-                Predicate equalPredicate = cb.equal(player2.get(Player_.name), name);
+                Predicate equalPredicate = cb.equal(player2.get(Player.name), name);
                 // set the where clause with the predicates
                 cq.where(gtPredicate, equalPredicate);
                 // set the select clause, and return only unique entries
@@ -216,7 +216,7 @@ public class RequestBean implements Request, Serializable {
                 Root<Player> player = cq.from(Player.class);
 
                 // set the where clause
-                cq.where(cb.between(player.get(Player_.salary), low, high));
+                cq.where(cb.between(player.get(Player.salary), low, high));
                 // set the select clause
                 cq.select(player).distinct(true);
                 TypedQuery<Player> q = em.createQuery(cq);
@@ -237,11 +237,11 @@ public class RequestBean implements Request, Serializable {
             CriteriaQuery<Player> cq = cb.createQuery(Player.class);
             if (cq != null) {
                 Root<Player> player = cq.from(Player.class);
-                Join<Player, Team> team = player.join(Player_.teams);
-                Join<Team, League> league = team.join(Team_.league);
+                Join<Player, Team> team = player.join(Player.teams);
+                Join<Team, League> league = team.join(Team.league);
 
                 // set the where clause
-                cq.where(cb.equal(league.get(League_.id), leagueId));
+                cq.where(cb.equal(league.get(League.id), leagueId));
                 cq.select(player).distinct(true);
                 TypedQuery<Player> q = em.createQuery(cq);
                 players = q.getResultList();
@@ -261,11 +261,11 @@ public class RequestBean implements Request, Serializable {
             CriteriaQuery<Player> cq = cb.createQuery(Player.class);
             if (cq != null) {
                 Root<Player> player = cq.from(Player.class);
-                Join<Player, Team> team = player.join(Player_.teams);
-                Join<Team, League> league = team.join(Team_.league);
+                Join<Player, Team> team = player.join(Player.teams);
+                Join<Team, League> league = team.join(Team.league);
 
                 // set the where clause
-                cq.where(cb.equal(league.get(League_.sport), sport));
+                cq.where(cb.equal(league.get(League.sport), sport));
                 cq.select(player).distinct(true);
                 TypedQuery<Player> q = em.createQuery(cq);
                 players = q.getResultList();
@@ -285,10 +285,10 @@ public class RequestBean implements Request, Serializable {
             CriteriaQuery<Player> cq = cb.createQuery(Player.class);
             if (cq != null) {
                 Root<Player> player = cq.from(Player.class);
-                Join<Player, Team> team = player.join(Player_.teams);
+                Join<Player, Team> team = player.join(Player.teams);
 
                 // set the where clause
-                cq.where(cb.equal(team.get(Team_.city), city));
+                cq.where(cb.equal(team.get(Team.city), city));
                 cq.select(player).distinct(true);
                 TypedQuery<Player> q = em.createQuery(cq);
                 players = q.getResultList();
@@ -330,7 +330,7 @@ public class RequestBean implements Request, Serializable {
                 Root<Player> player = cq.from(Player.class);
 
                 // set the where clause
-                cq.where(cb.isEmpty(player.get(Player_.teams)));
+                cq.where(cb.isEmpty(player.get(Player.teams)));
                 cq.select(player).distinct(true);
                 TypedQuery<Player> q = em.createQuery(cq);
                 players = q.getResultList();
@@ -352,7 +352,7 @@ public class RequestBean implements Request, Serializable {
                 Root<Player> player = cq.from(Player.class);
 
                 // set the where clause
-                cq.where(cb.equal(player.get(Player_.position), position), cb.equal(player.get(Player_.name), name));
+                cq.where(cb.equal(player.get(Player.position), position), cb.equal(player.get(Player.name), name));
                 cq.select(player).distinct(true);
                 TypedQuery<Player> q = em.createQuery(cq);
                 players = q.getResultList();
@@ -373,10 +373,10 @@ public class RequestBean implements Request, Serializable {
             CriteriaQuery<League> cq = cb.createQuery(League.class);
             if (cq != null) {
                 Root<League> league = cq.from(League.class);
-                Join<League, Team> team = league.join(League_.teams);
-                Join<Team, Player> player = team.join(Team_.players);
+                Join<League, Team> team = league.join(League.teams);
+                Join<Team, Player> player = team.join(Team.players);
 
-                cq.where(cb.equal(player.get(Player_.id), playerId));
+                cq.where(cb.equal(player.get(Player.id), playerId));
                 cq.select(league).distinct(true);
                 TypedQuery<League> q = em.createQuery(cq);
                 leagues = q.getResultList();
@@ -407,12 +407,12 @@ public class RequestBean implements Request, Serializable {
             CriteriaQuery<String> cq = cb.createQuery(String.class);
             if (cq != null) {
                 Root<Player> player = cq.from(Player.class);
-                Join<Player, Team> team = player.join(Player_.teams);
-                Join<Team, League> league = team.join(Team_.league);
+                Join<Player, Team> team = player.join(Player.teams);
+                Join<Team, League> league = team.join(Team.league);
 
                 // set the where clause
-                cq.where(cb.equal(player.get(Player_.id), playerId));
-                cq.select(league.get(League_.sport)).distinct(true);
+                cq.where(cb.equal(player.get(Player.id), playerId));
+                cq.select(league.get(League.sport)).distinct(true);
                 TypedQuery<String> q = em.createQuery(cq);
                 sports = q.getResultList();
             }

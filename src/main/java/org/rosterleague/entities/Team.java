@@ -29,11 +29,15 @@ import jakarta.persistence.Table;
 public class Team implements Serializable {
     @Serial
     private static final long serialVersionUID = 4797864229333271809L;
+    public static String league;
+    public static String city;
+
+
     private String id;
     private String name;
-    private String city;
+
     private Collection<Player> players;
-    private League league;
+
     
     /** Creates a new instance of Team */
     public Team() {
@@ -86,7 +90,7 @@ public class Team implements Serializable {
         this.players = players;
     }
 
-    @ManyToOne public League getLeague() {
+    @ManyToOne public String getLeague() {
         return league;
     }
 
